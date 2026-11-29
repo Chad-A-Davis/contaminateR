@@ -23,10 +23,8 @@ Missing-value behavior for aliased terms.
 Not yet implemented; currently returns \code{NULL}.
 }
 \examples{
-\dontrun{
 d <- simulate_glm_data(seed = 1)
 coefficient_table(stats::glm(y ~ x1 + x2, data = d))
-}
 }
 \seealso{
 \code{\link{stability_metrics}}
