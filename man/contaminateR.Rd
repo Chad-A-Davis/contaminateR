@@ -46,11 +46,9 @@ known_truth_metrics(fits, truth, conf_level = 0.95)
 \details{The following behavior is planned for implementation. Contamination samples floor(n times proportion) rows without replacement and uses the same rows across selected columns. Refit errors and warnings are recorded in the scenario table. Coefficients omitted by singular fits may have missing metrics. Significance comparisons use GLM summary p-values. Known-truth evaluation will summarize bias, RMSE, and interval coverage across independent simulated datasets. Repeated perturbations of a single dataset do not constitute independent simulation replicates. Real-data stability compares against the reference fit without assuming known truth. No deployment threshold is imposed.}
 \value{Currently all functions return \code{NULL}. Planned return values: Simulation and contamination return data frames. The engine returns a \code{contaminateR_result} list containing \code{reference}, \code{scenarios}, \code{metrics}, and \code{settings}. Metrics return a data frame of coefficient changes, reference-SE-standardized changes, SE ratios, and significance flips. Known-truth metrics return per-term bias, RMSE, coverage, and usable replicate counts. Print and plot invisibly return the result.}
 \examples{
-\dontrun{
 # Planned usage after implementation:
 d <- simulate_glm_data(seed = 1)
 r <- run_sensitivity(y ~ x1 + x2, d, "x1", repetitions = 1, seed = 2)
 print(r)
 head(r$metrics)
-}
 }
