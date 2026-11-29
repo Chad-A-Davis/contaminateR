@@ -24,12 +24,10 @@ Scenarios are labelled clearly by contamination method, proportion, and magnitud
 Not yet implemented; currently returns \code{NULL}.
 }
 \examples{
-\dontrun{
 res <- run_sensitivity(y ~ x1 + x2, data = simulate_glm_data(seed = 1),
                        columns = "x1", seed = 1)
 plot(res)                # first term
 plot(res, term = "x2")
-}
 }
 \seealso{
 \code{\link{run_sensitivity}}
