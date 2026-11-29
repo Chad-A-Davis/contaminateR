@@ -18,14 +18,35 @@ plot_theme <- function() {
           axis.title = element_text(color = '#52616b', face = 'bold'),
           plot.background = element_rect(fill = NA, color = NA))
 }
-
-figure_slot <- function(file, heading, description) {
-  tags$section(class='report-section', h2(heading),
-               if (file.exists(file.path('www/figures', file)))
-                 tags$img(src=paste0('figures/',file), class='result-figure', alt=heading)
-               else div(class='figure-placeholder', p('Figure to be added'), tags$code(file)),
-               p(class='interpretation',description))
+#### MY CHANGES
+render_figure <- function(file, alt_text) {
+  if (file.exists(file.path('www/figures', file))) {
+    tags$img(src = paste0('figures/', file), class = 'result-figure', alt = alt_text)
+  } else {
+    div(class = 'figure-placeholder', p('Figure to be added'), tags$code(file))
+  }
 }
+
+figure_slot <- function(files, heading, description) {
+  content <- if (length(files) == 1 && is.null(names(files))) {
+    render_figure(files, heading)
+  } else {
+    tabs <- Map(function(label, file) {
+      tabPanel(label, render_figure(file, paste(heading, '-', label)))
+    }, names(files), files)
+    do.call(tabsetPanel, c(list(type = 'tabs'), unname(tabs)))
+  }
+  
+  tags$section(
+    class = 'report-section',
+    h2(heading),
+    content,
+    p(class = 'interpretation', description)
+  )
+}
+##############################################################################
+
+
 ui <- navbarPage(
   title='SAMBA | Simulation study',
   theme=bs_theme(version=5, bootswatch='flatly', primary='#176B70'),
@@ -125,15 +146,35 @@ ui <- navbarPage(
                                                         tags$section(class='report-section',h2('Monte Carlo performance'),div(class='table-scroll',tableOutput('performance')),p(class='note','Metrics use valid fits only and require at least two valid replications per method. Failed and invalid fits are counted separately.')),
                                                         tags$section(class='report-section',h2('Sampling distributions'),plotOutput('distribution',height='420px')),
                                                         tags$section(class='report-section',h2('Inspect generated data'),div(class='table-scroll',tableOutput('preview')),br(),downloadButton('data_download','Download first dataset'),downloadButton('fit_download','Download all fits')),
-                                                        tags$section(class='report-section',h2('Fit diagnostics'),div(class='table-scroll',tableOutput('diagnostics'))))))),
-  tabPanel('Study results',div(class='report',
-                               div(class='hero',div(class='eyebrow','FULL STUDY'),h1('Full simulation results'),p(class='lead','Results of the 243-condition, 200-replication study. Figures and interpretations will be added when available.')),
-                               figure_slot('relative_bias.png','Relative bias','[Add interpretation of systematic estimation error across conditions.]'),
-                               figure_slot('rmse.png','Root mean squared error','[Add interpretation of estimation accuracy.]'),
-                               figure_slot('coverage.png','95% interval coverage','[Add interpretation relative to nominal 95% coverage.]'),
-                               figure_slot('fit_failures.png','Fit failures and invalid estimates','[Add interpretation of numerical reliability.]'),
-                               tags$section(class='report-section',h2('Summary and implications'),p('[Add key findings, limitations and recommendations.]'))))
-)
+                                                        )))),
+  tabPanel('Study results', div(class = 'report',
+  div(class = 'hero',
+    div(class = 'eyebrow', 'FULL STUDY'),
+    h1('Full simulation results'),
+    p(class = 'lead', 'Results of the 243-condition, 200-replication study. Figures and interpretations will be added when available.')
+  ),
+  figure_slot(
+    c(
+      'Overall'      = 'relative_bias_comprehensive_plot.png',
+      'By beta_x'    = 'relative_bias_by_beta_x.png',
+      'By n'         = 'relative_bias_by_n.png'
+    ),
+    'Relative bias',
+    '[Add interpretation of systematic estimation error across conditions.]'
+  ),
+  figure_slot(
+    c(
+      'Overall'      = 'rmse_comprehensive_plot.png',
+      'By beta_x'    = 'rmse_by_beta_x.png',
+      'By n'         = 'rmse_by_n.png'
+    ),
+    'Root mean squared error',
+    '[Add interpretation of estimation accuracy.]'
+  ),
+  figure_slot('coverage_pr.png', '95% interval coverage', '[Add interpretation relative to nominal 95% coverage.]'),
+  tags$section(class = 'report-section', h2('Summary and implications'), p('[Add key findings, limitations and recommendations.]'))
+)))
+
 server <- function(input, output, session) {
   output$design <- renderTable(data.frame(Factor=c('Sample size','False-negative rate','Prevalence','Disease slope','Sensitivity slope'),Levels=c('500, 1000, 5000','0.15, 0.30, 0.60','0.05, 0.10, 0.30','0.1, 0.5, 1','0.1, 0.5, 1')))
   result <- eventReactive(input$go, {
