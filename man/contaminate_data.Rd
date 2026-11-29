@@ -43,14 +43,12 @@ Inputs are validated with \code{check_number()}. Results are reproducible when \
 Not yet implemented; the function currently returns \code{NULL}.
 }
 \examples{
-\dontrun{
 d <- simulate_glm_data(n = 100, seed = 1)
 # Add N(0, 0.5^2) noise to x1 and x2 in a tenth of the rows
 dc <- contaminate_data(d, columns = c("x1", "x2"), method = "gaussian",
                        proportion = 0.1, magnitude = 0.5, seed = 42)
 # Shift x1 upward by 2 units in a quarter of the rows
 contaminate_data(d, "x1", method = "bias", proportion = 0.25, magnitude = 2)
-}
 }
 \seealso{
 \code{\link{run_sensitivity}}, \code{\link{simulate_glm_data}}
