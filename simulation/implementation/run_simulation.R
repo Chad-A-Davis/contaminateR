@@ -2,7 +2,7 @@
 
 source("simulation/implementation/sim_grid.R")
 source("simulation/generation/generate_data.R")
-source("simulation/analysis/fit_models.R")
+source("simulation/models/fit_models.R")
 
 # Pilot first. Change to seq_len(nrow(sim_grid)) and n_reps for full run.
 scenario_ids <- seq_len(nrow(sim_grid))
