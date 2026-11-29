@@ -146,7 +146,7 @@ ui <- navbarPage(
                                                         tags$section(class='report-section',h2('Monte Carlo performance'),div(class='table-scroll',tableOutput('performance')),p(class='note','Metrics use valid fits only and require at least two valid replications per method. Failed and invalid fits are counted separately.')),
                                                         tags$section(class='report-section',h2('Sampling distributions'),plotOutput('distribution',height='420px')),
                                                         tags$section(class='report-section',h2('Inspect generated data'),div(class='table-scroll',tableOutput('preview')),br(),downloadButton('data_download','Download first dataset'),downloadButton('fit_download','Download all fits')),
-                                                        tags$section(class='report-section',h2('Fit diagnostics'),div(class='table-scroll',tableOutput('diagnostics'))))))),
+                                                        )))),
   tabPanel('Study results', div(class = 'report',
   div(class = 'hero',
     div(class = 'eyebrow', 'FULL STUDY'),
@@ -156,7 +156,7 @@ ui <- navbarPage(
   figure_slot(
     c(
       'Overall'      = 'relative_bias_comprehensive_plot.png',
-      'By beta_x'    = 'relative_bias_by_betax.png',
+      'By beta_x'    = 'relative_bias_by_beta_x.png',
       'By n'         = 'relative_bias_by_n.png'
     ),
     'Relative bias',
@@ -164,15 +164,14 @@ ui <- navbarPage(
   ),
   figure_slot(
     c(
-      'Overall'      = 'rmse.png',
-      'By beta_x'    = 'rmse_by_betax.png',
+      'Overall'      = 'rmse_comprehensive_plot.png',
+      'By beta_x'    = 'rmse_by_beta_x.png',
       'By n'         = 'rmse_by_n.png'
     ),
     'Root mean squared error',
     '[Add interpretation of estimation accuracy.]'
   ),
-  figure_slot('coverage.png', '95% interval coverage', '[Add interpretation relative to nominal 95% coverage.]'),
-  figure_slot('fit_failures.png', 'Fit failures and invalid estimates', '[Add interpretation of numerical reliability.]'),
+  figure_slot('coverage_pr.png', '95% interval coverage', '[Add interpretation relative to nominal 95% coverage.]'),
   tags$section(class = 'report-section', h2('Summary and implications'), p('[Add key findings, limitations and recommendations.]'))
 )))
 

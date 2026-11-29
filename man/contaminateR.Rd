@@ -7,7 +7,8 @@
 \alias{print.contaminateR_result}
 \alias{plot.contaminateR_result}
 \title{Explore GLM sensitivity to numeric predictor contamination}
-\description{Documented function stubs for a planned GLM sensitivity workflow. All function bodies are empty and currently return NULL. The contracts below describe intended behavior, not implemented functionality.}
+\description{A way to assess the performance of the SAMBA methodology against different types of misclassification biases and covatiate effects}
+
 \usage{
 simulate_glm_data(n = 200, family = c("gaussian", "binomial", "poisson"),
                  beta = c(0, 1, -1), seed = NULL)
