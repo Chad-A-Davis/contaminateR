@@ -36,11 +36,9 @@ The distribution of the predictors (and the Gaussian error variance) is not spec
 Not yet implemented; currently returns \code{NULL}.
 }
 \examples{
-\dontrun{
 d <- simulate_glm_data(n = 500, family = "poisson", beta = c(0.5, 0.3, -0.2),
                        seed = 1)
 stats::glm(y ~ x1 + x2, family = stats::poisson(), data = d)
-}
 }
 \seealso{
 \code{\link{run_sensitivity}}, \code{\link{known_truth_metrics}}
