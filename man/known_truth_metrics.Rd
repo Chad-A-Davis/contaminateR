@@ -26,13 +26,11 @@ Confidence intervals follow a family-appropriate inference convention, to be doc
 Not yet implemented; currently returns \code{NULL}.
 }
 \examples{
-\dontrun{
 truth <- c("(Intercept)" = 0, x1 = 1, x2 = -1)
 fits <- lapply(1:200, function(i) {
   stats::glm(y ~ x1 + x2, data = simulate_glm_data(seed = i))
 })
 known_truth_metrics(fits, truth, conf_level = 0.95)
-}
 }
 \seealso{
 \code{\link{simulate_glm_data}}, \code{\link{run_sensitivity}}
