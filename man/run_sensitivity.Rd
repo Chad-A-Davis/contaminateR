@@ -62,14 +62,12 @@ Stability metrics (see \code{\link{stability_metrics}}) are always computed agai
 Not yet implemented; currently returns \code{NULL}.
 }
 \examples{
-\dontrun{
 d <- simulate_glm_data(n = 200, family = "binomial", seed = 1)
 res <- run_sensitivity(y ~ x1 + x2, data = d, columns = c("x1", "x2"),
                        family = stats::binomial(), repetitions = 20,
                        seed = 123, truth = c("(Intercept)" = 0, x1 = 1, x2 = -1))
 res
 plot(res, term = "x1")
-}
 }
 \seealso{
 \code{\link{contaminate_data}}, \code{\link{stability_metrics}}, \code{\link{known_truth_metrics}}, \code{\link{plot.contaminateR_result}}
