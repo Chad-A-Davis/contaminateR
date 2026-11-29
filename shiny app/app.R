@@ -5,11 +5,6 @@ source('R/generate_data.R')
 source('R/fit_models.R')
 source('R/sim_grid.R', local = TRUE)
 
-# ---- Serve plots directly from the simulation folder (local use only) ----
-plots_dir <- normalizePath('../simulation/plots', mustWork = FALSE)
-addResourcePath('figures', plots_dir)
-figure_dir <- plots_dir
-
 methods <- c('naive','approxdist','nonlogistic','obsloglik')
 labels <- c('Naive logistic regression','Approximate distribution','Nonlogistic','Observed likelihood')
 short_labels <- setNames(c('Naive','Approx.\ndistribution','Nonlogistic','Observed\nlikelihood'), methods)
@@ -24,19 +19,13 @@ plot_theme <- function() {
           plot.background = element_rect(fill = NA, color = NA))
 }
 
-# Accepts one or several filenames (looked up in plots_dir)
-figure_slot <- function(files, heading, description) {
-  imgs <- lapply(files, function(file) {
-    if (file.exists(file.path(figure_dir, file)))
-      tags$img(src = paste0('figures/', file), class = 'result-figure',
-               alt = paste(heading, '-', file))
-    else
-      div(class = 'figure-placeholder', p('Figure to be added'), tags$code(file))
-  })
-  tags$section(class = 'report-section', h2(heading), imgs,
-               p(class = 'interpretation', description))
+figure_slot <- function(file, heading, description) {
+  tags$section(class='report-section', h2(heading),
+               if (file.exists(file.path('www/figures', file)))
+                 tags$img(src=paste0('figures/',file), class='result-figure', alt=heading)
+               else div(class='figure-placeholder', p('Figure to be added'), tags$code(file)),
+               p(class='interpretation',description))
 }
-
 ui <- navbarPage(
   title='SAMBA | Simulation study',
   theme=bs_theme(version=5, bootswatch='flatly', primary='#176B70'),
@@ -139,9 +128,10 @@ ui <- navbarPage(
                                                         tags$section(class='report-section',h2('Fit diagnostics'),div(class='table-scroll',tableOutput('diagnostics'))))))),
   tabPanel('Study results',div(class='report',
                                div(class='hero',div(class='eyebrow','FULL STUDY'),h1('Full simulation results'),p(class='lead','Results of the 243-condition, 200-replication study. Figures and interpretations will be added when available.')),
-                               figure_slot('relative_bias_by_beta_x.png','Relative bias','[Add interpretation of systematic estimation error across conditions.]'),
-                               figure_slot(c('rmse_comprehensive_plot.png','rmse_by_n.png'),'Root mean squared error','[Add interpretation of estimation accuracy.]'),
-                               figure_slot('coverage_pr.png','95% interval coverage','[Add interpretation relative to nominal 95% coverage.]'),
+                               figure_slot('relative_bias.png','Relative bias','[Add interpretation of systematic estimation error across conditions.]'),
+                               figure_slot('rmse.png','Root mean squared error','[Add interpretation of estimation accuracy.]'),
+                               figure_slot('coverage.png','95% interval coverage','[Add interpretation relative to nominal 95% coverage.]'),
+                               figure_slot('fit_failures.png','Fit failures and invalid estimates','[Add interpretation of numerical reliability.]'),
                                tags$section(class='report-section',h2('Summary and implications'),p('[Add key findings, limitations and recommendations.]'))))
 )
 server <- function(input, output, session) {
