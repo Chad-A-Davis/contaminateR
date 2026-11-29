@@ -33,12 +33,10 @@ To be defined before implementation: values returned for aliased terms (and for 
 Not yet implemented; currently returns \code{NULL}.
 }
 \examples{
-\dontrun{
 d  <- simulate_glm_data(seed = 1)
 dc <- contaminate_data(d, "x1", "gaussian", proportion = 0.2, seed = 2)
 stability_metrics(stats::glm(y ~ x1 + x2, data = d),
                   stats::glm(y ~ x1 + x2, data = dc))
-}
 }
 \seealso{
 \code{\link{coefficient_table}}, \code{\link{run_sensitivity}}
