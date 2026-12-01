@@ -8,4 +8,4 @@ Include commands run and a reproducible example when relevant.
 
 ## Review
 
-Requires at least three approving reviews before merge.
+Requires at least one approving reviews before merge.
