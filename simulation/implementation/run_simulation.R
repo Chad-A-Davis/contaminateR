@@ -8,7 +8,7 @@ source("simulation/models/fit_models.R")
 # Restrict these indices for preliminary testing if needed.scenario_ids <- seq_len(nrow(sim_grid))
 rep_ids <- seq_len(n_reps)
 
-output_dir <- "results/model_fits"
+output_dir <- "simulation/results"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 stopifnot(all(c("n", "p_m", "p_r", "theta_z", "beta_x") %in% names(sim_grid)))
