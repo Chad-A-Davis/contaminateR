@@ -5,7 +5,8 @@ source("simulation/generation/generate_data.R")
 source("simulation/models/fit_models.R")
 
 # Run the full factorial grid with 200 replications per condition.
-# Restrict these indices for preliminary testing if needed.scenario_ids <- seq_len(nrow(sim_grid))
+# Restrict these indices for preliminary testing if needed.
+scenario_ids <- seq_len(nrow(sim_grid))
 rep_ids <- seq_len(n_reps)
 
 output_dir <- "simulation/results"
