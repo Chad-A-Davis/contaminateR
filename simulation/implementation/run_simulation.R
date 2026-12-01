@@ -4,8 +4,8 @@ source("simulation/implementation/sim_grid.R")
 source("simulation/generation/generate_data.R")
 source("simulation/models/fit_models.R")
 
-# Pilot first. Change to seq_len(nrow(sim_grid)) and n_reps for full run.
-scenario_ids <- seq_len(nrow(sim_grid))
+# Run the full factorial grid with 200 replications per condition.
+# Restrict these indices for preliminary testing if needed.scenario_ids <- seq_len(nrow(sim_grid))
 rep_ids <- seq_len(n_reps)
 
 output_dir <- "results/model_fits"
