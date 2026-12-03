@@ -4,4 +4,5 @@
 .Rproj.user/
 *.Rcheck/
 *.tar.gz
+*.csv
 .DS_Store
