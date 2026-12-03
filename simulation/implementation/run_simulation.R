@@ -2,13 +2,23 @@
 
 source("simulation/implementation/sim_grid.R")
 source("simulation/generation/generate_data.R")
-source("simulation/analysis/fit_models.R")
+source("simulation/models/fit_models.R")
 
 # Pilot first. Change to seq_len(nrow(sim_grid)) and n_reps for full run.
 scenario_ids <- seq_len(nrow(sim_grid))
 rep_ids <- seq_len(n_reps)
 
-output_dir <- "results/model_fits"
+output_dir <- "simulation/results/"
+
+# Optional overrides for quick pilot runs and the tests, e.g.
+#   SIM_SCENARIOS="1,2" SIM_REPS=2 SIM_OUTPUT_DIR=/tmp/out Rscript ...
+# Seeds still use n_reps, so a short run reproduces the start of a full run.
+env_scenarios <- Sys.getenv("SIM_SCENARIOS")
+if (nzchar(env_scenarios)) scenario_ids <- as.integer(strsplit(env_scenarios, ",")[[1]])
+env_reps <- Sys.getenv("SIM_REPS")
+if (nzchar(env_reps)) rep_ids <- seq_len(as.integer(env_reps))
+env_output <- Sys.getenv("SIM_OUTPUT_DIR")
+if (nzchar(env_output)) output_dir <- env_output
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 stopifnot(all(c("n", "p_m", "p_r", "theta_z", "beta_x") %in% names(sim_grid)))

@@ -1,4 +1,4 @@
 library(testthat)
-library(yourPackageName)
+library(contaminateR)
 
-test_check("yourPackageName")
+test_check("contaminateR")

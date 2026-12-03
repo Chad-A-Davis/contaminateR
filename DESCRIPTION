@@ -9,5 +9,6 @@ Description: Documented function stubs for a planned framework for simulating
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports: stats
-Suggests: knitr, rmarkdown
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0), withr, SAMBA, shiny, ggplot2
+Config/testthat/edition: 3
 VignetteBuilder: knitr
