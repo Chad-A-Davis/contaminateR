@@ -76,3 +76,32 @@ We vary sample size, true disease prevalence, the marginal false-negative rate, 
 For each scenario and method, we report relative bias, RMSE, and 95% Wald interval coverage. Coverage is the proportion of intervals that contain the true slope. We calculate these measures using valid fits and count failed or invalid fits separately.
 
 See the [full simulation design](simulation/simulation_design.pdf) for the factor levels and model equations and the [simulation guide](simulation/README.md#running-the-simulation) for the batch reproduction steps.
+
+## Results
+
+**Relative bias.** In the summary by marginal false-negative rate, naive logistic regression underestimated the disease-model slope. Its relative bias was about −4%, −6%, and −12% at false-negative rates of 15%, 30%, and 60%, respectively. The three SAMBA methods had smaller absolute relative bias in these summaries. [Relative bias by false-negative rate](simulation/plots/relative_bias_by_p_m.png)
+
+**RMSE.** RMSE decreased with sample size for all four methods. At `n = 500`, naive regression and `approxdist()` had similar overall RMSE, and `nonlogistic()` and `obsloglik()` had slightly higher RMSE. At `n = 5,000`, all three SAMBA methods had lower overall RMSE than naive regression. [RMSE by sample size](simulation/plots/rmse_by_n.png)
+
+**Coverage.** At 5% disease prevalence, the four methods generally had close to 95% coverage. At 30% prevalence and a 60% false-negative rate, the contrast was much larger. For `n = 5,000`, coverage was about 40% for naive regression and 80% for `approxdist()`. Coverage for `nonlogistic()` and `obsloglik()` remained close to 95% in that setting. [Coverage by sample size, prevalence, and false-negative rate](simulation/plots/coverage_sample_size.png)
+
+![Coverage of nominal 95% Wald intervals by sample size, disease prevalence, false-negative rate, and method](simulation/plots/coverage_sample_size.png)
+
+## Discussion and Practical Recommendations
+
+| Study conditions | What to consider |
+| --- | --- |
+| Low disease prevalence and a small sample | Report naive logistic regression as a benchmark and compare it with a corrected fit when sensitivity information is available. At 5% prevalence and `n = 500`, the corrections offered little RMSE improvement in our simulations. [RMSE by sample size and scenario](simulation/plots/rmse_linear_p_r_vs_p_m.png) |
+| Substantial underdiagnosis with higher disease prevalence | Consider `nonlogistic()` if you can estimate how detection varies with covariates, or the fixed-intercept version of `obsloglik()` if you can justify a sensitivity-model intercept. These two approaches gave the best coverage in the high-prevalence, high-misclassification settings. |
+| A marginal sensitivity estimate is the only validation information available | Consider `approxdist()` as a sensitivity analysis alongside the naive fit. Vary the supplied sensitivity over a plausible range. In our most challenging settings, `approxdist()` improved coverage relative to the naive fit, with coverage still below 95%. |
+
+More observations can narrow intervals around a biased estimate. That helps explain why naive coverage worsened with sample size in several scenarios despite falling RMSE. The simulations supplied the correction methods with true sensitivity information or the true sensitivity-model intercept. In applied work, that information may come from a validation sample or external data, so assess how conclusions change when those inputs are uncertain. These results apply to the simulated setting of perfect specificity and no selection bias.
+
+## Resources and References
+
+- [Simulation design](simulation/simulation_design.pdf) and [reproduction guide](simulation/README.md#running-the-simulation)
+- [Full results report](simulation/plots/5430%20Plots%20Compilation%20With%20Refined%20Summary.pdf) and [all simulation figures](simulation/plots/)
+- [Shiny app setup and usage](shiny%20app/README.md)
+- [SAMBA package documentation](https://cran.r-project.org/package=SAMBA)
+- Beesley, L. J., and Mukherjee, B. (2022). Statistical inference for association studies using electronic health records: handling both selection bias and outcome misclassification. *Biometrics*, 78(1), 214–226. [https://doi.org/10.1111/biom.13400](https://doi.org/10.1111/biom.13400)
+
