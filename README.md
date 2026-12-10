@@ -91,7 +91,7 @@ See the [full simulation design](simulation/simulation_design.pdf) for the facto
 
 | Study conditions | What to consider |
 | --- | --- |
-| Low disease prevalence and a small sample | Report naive logistic regression as a benchmark and compare it with a corrected fit when sensitivity information is available. At 5% prevalence and `n = 500`, the corrections offered little RMSE improvement in our simulations. [RMSE by sample size and scenario](simulation/plots/rmse_linear_p_r_vs_p_m.png) |
+| Low disease prevalence and a small sample | Report naive logistic regression as an uncorrected baseline and compare it with a misclassification-corrected fit when sensitivity information is available. At 5% prevalence and `n = 500`, the corrections offered little RMSE improvement in our simulations. [RMSE by sample size and scenario](simulation/plots/rmse_linear_p_r_vs_p_m.png) |
 | Substantial underdiagnosis with higher disease prevalence | Consider `nonlogistic()` if you can estimate how detection varies with covariates, or the fixed-intercept version of `obsloglik()` if you can justify a sensitivity-model intercept. These two approaches gave the best coverage in the high-prevalence, high-misclassification settings. |
 | A marginal sensitivity estimate is the only validation information available | Consider `approxdist()` as a sensitivity analysis alongside the naive fit. Vary the supplied sensitivity over a plausible range. In our most challenging settings, `approxdist()` improved coverage relative to the naive fit, with coverage still below 95%. |
 
