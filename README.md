@@ -1,4 +1,4 @@
-# contaminateR
+# contaminateR <img src="man/figures/Icon.png" align="right" height="139" alt="contaminateR hex sticker" />
 
 ## Overview
 
