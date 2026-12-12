@@ -151,7 +151,7 @@ ui <- navbarPage(
   div(class = 'hero',
     div(class = 'eyebrow', 'FULL STUDY'),
     h1('Full simulation results'),
-    p(class = 'lead', 'Results of the 243-condition, 200-replication study. Figures and interpretations will be added when available.')
+    p(class = 'lead', 'Results of the 243-condition, 200-replication study.')
   ),
   figure_slot(
     c(
@@ -179,8 +179,20 @@ the naive method (especially on p_r=0.3). The nonlogistic and obsloglik methods 
 performance no matter which setting.'
       
   ),
-  figure_slot('coverage_pr.png', '95% interval coverage', '[Add interpretation relative to nominal 95% coverage.]'),
-  tags$section(class = 'report-section', h2('Summary and implications'), p('[Add key findings, limitations and recommendations.]'))
+  figure_slot('upd_coverage_pm_by_pr.png', '95% interval coverage', 
+              'Both nonlogistic and obsloglik maintain nominal 95% Wald interval coverage 
+              across all prevalence (p_r) and false-negative (p_m) levels. At low 
+              prevalence (p_r = 0.05), all four methods remain close to 95%, but as 
+              prevalence increases to p_r = 0.3, attenuation bias drives severe 
+              under-coverage for naive logistic regression (falling to ~61% at p_m = 0.6) 
+              and moderate under-coverage for approxdist (dropping to ~89% at p_m = 0.6)'),
+  tags$section(class = 'report-section', h2('Summary and implications'), 
+               p('The nonlogistic and obsloglik perform nearly identically and deliver the 
+                 most reliable inference. Across virtually all conditions, the two exact methods 
+                 track each other closely. They eliminate attenuation bias (retaining only a 
+                 slight positive finite-sample bias that shrinks near zero by n = 5000) and hold
+                 nominal 95% Wald interval coverage across every prevalence and false-negative rate tested.
+                 This makes them the safest default, especially when prevalence is moderate to high.'))
 )))
 
 server <- function(input, output, session) {
